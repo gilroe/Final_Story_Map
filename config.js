@@ -1,6 +1,6 @@
 var config = {
     // The basemap style. OpenFreeMap's styles need no account and no key.
-    style: "https://tiles.openfreemap.org/styles/liberty",
+    style: "https://tiles.openfreemap.org/styles/fiord",
 
     // A marker at the centre of each chapter's view
     showMarkers: true,
@@ -49,8 +49,47 @@ var config = {
             popup: ["NAME", "LANDUSE", "OTHER"],
             // A black outline around the area under the mouse
             outline: true
-        }
+        },
+        {   //from style.json. Adds the street lines and siplays them on the map
+        id: 'streets',
+        type: 'line',
+        data: 'https://raw.githubusercontent.com/gilroe/myfinalmap/main/streets_w_volume.geojson',
+        filter: ['any',
+          [
+            '>=',
+         ['to-number', ['get', 'avg_daily_vol']],
+            4511
+          ],
+      ['==', ['get', 'avg_daily_vol'], null]
     ],
+  paint: {
+  'line-color': [                        // sets line color gradient... based on the average daily volume data in GeoJSON
+  'case',
+  ['==', ['get', 'avg_daily_vol'], null],
+  '#777777',
+  ['step',
+    ['to-number', ['get', 'avg_daily_vol']],
+    '#E8D6BE',
+    4511, '#ef6548',
+    11421, '#d7301f',
+    20253, '#b30000',
+    34472, '#67000d'
+  ]
+],
+      'line-opacity': 0.8,
+      'line-width': [        //changes the line width depending on volume data
+        'interpolate',
+        ['linear'],
+        ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],  //coalesce treats null values as 0
+        0, 1,
+        4511, 2,
+        11421, 3,
+        20253, 4,
+        34472, 5,
+      ]
+    }
+  }
+],
 
     // The chapters, in the order a reader scrolls through them
     chapters: [
@@ -116,7 +155,7 @@ var config = {
             alignment: "right",
             title: "Pacific Spirit Regional Park",
             description: "Chapter six. Pacific Spirit Regional Park lies between the campus and the City of Vancouver. Its forests, bog, creeks and beaches are habitat for many plants and animals.",
-            location: { center: [-123.2295, 49.2575], zoom: 12.6, pitch: 0, bearing: 0 },
+            location: { center: [-123.1996, 49.2303], zoom: 9.3, pitch: 0, bearing: 0 },
             style: "./satellite-style.json",
             showMarker: false,
             embed: "https://player.vimeo.com/video/490043811?h=45151a6105",
@@ -124,9 +163,13 @@ var config = {
             descriptionAfter: "Video: Metro Vancouver, <i>Pacific Spirit Regional Park Profile</i> (2020)."
         },
         {
-            embed: "https://gilroe.github.io/myfinalmap/",
-            embedHeight: 300,
-            descriptionAfter: "Text under the page.",
+            alignment: "left",
+            title: "Traffic Volume and Flows",
+            location: { center: [-79.3832, 43.6532], zoom: 10, pitch: 0, bearing: 0 },
+            style: "https://tiles.openfreemap.org/styles/liberty",
+            show: { streets: 1 },
+            exploreAllowed: true,
+            showMarker: false
         }
     ]
 };
