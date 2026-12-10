@@ -62,11 +62,30 @@ paint: {'line-color': [ 'case',   // sets line color gradient... based on the av
 
     // The chapters, in the order a reader scrolls through them
     chapters: [
-// Traffic flow map
+// Traffic flow map oirginal and able to move around
         {
             alignment: "left",
             title: "Traffic Volume and Flows",
+            description: "...",
             location: { center: [-79.3832, 43.6532], zoom: 10, pitch: 0, bearing: 0 },
+            style: "https://tiles.openfreemap.org/styles/fiord",
+            show: { streets_flow_map: 1 },
+            exploreAllowed: true,
+            showMarker: false,
+            legend: [
+                { color: "#777777", label: "No data" },
+                { color: "#E8D6BE", label: "Below 4,511" },
+                { color: "#ef6548", label: "4,511–11,420" },
+                { color: "#d7301f", label: "11,421–20,252" },
+                { color: "#b30000", label: "20,253–34,471" },
+                { color: "#67000d", label: "34,472+" }
+            ],
+        },
+            {
+            alignment: "left",
+            title: "A Look at Downtown",
+            description: "...",
+            location: { center: [-79.3832, 43.6532], zoom: 14.5, pitch: 0, bearing: 0 },
             style: "https://tiles.openfreemap.org/styles/fiord",
             show: { streets_flow_map: 1 },
             exploreAllowed: true,
