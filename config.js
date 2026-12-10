@@ -122,6 +122,10 @@ var config = {
             embed: "https://player.vimeo.com/video/490043811?h=45151a6105",
             embedHeight: 215,
             descriptionAfter: "Video: Metro Vancouver, <i>Pacific Spirit Regional Park Profile</i> (2020)."
+        },
+            embed: "https://gilroe.github.io/myfinalmap/",
+            embedHeight: 300,
+            descriptionAfter: "Text under the page.",
         }
     ]
 };
