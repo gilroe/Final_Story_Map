@@ -81,6 +81,7 @@ paint: {'line-color': [ 'case',   // sets line color gradient... based on the av
                 { color: "#67000d", label: "34,472+" }
             ],
         },
+        // zoomed in look at down town
             {
             alignment: "left",
             title: "A Look at Downtown",
@@ -99,7 +100,7 @@ paint: {'line-color': [ 'case',   // sets line color gradient... based on the av
                 { color: "#67000d", label: "34,472+" }
             ],
         },
-// Collision hotspot map
+// Collision hotspot map (maybe zoomed in look) then do a zoomed out one too
 
 // Bike crash map
         
