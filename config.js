@@ -83,7 +83,7 @@ var config = {
             style: "https://tiles.openfreemap.org/styles/fiord",
             show: { streets_flow_map: 1 },
             exploreAllowed: true,
-            showMarker: false
+            showMarker: false,
             legend: [
                 { color: "#777777", label: "No data" },
                 { color: "#E8D6BE", label: "Below 4,511" },
