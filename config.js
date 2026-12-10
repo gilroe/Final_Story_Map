@@ -32,6 +32,7 @@ var config = {
     // The layers your story can show. Each layer starts invisible.
     // A chapter shows a layer when the layer's id is in the chapter's show list.
     layers: [
+        // Traffic flow layer/style
         {   //from style.json. Adds the street lines and siplays them on the map
         id: 'streets_flow_map',
         type: 'line',
@@ -51,7 +52,7 @@ var config = {
   '#777777',
   ['step',
     ['to-number', ['get', 'avg_daily_vol']],
-    '#E8D6BE',
+    '#CC9966',
     4511, '#ef6548',
     11421, '#d7301f',
     20253, '#b30000',
@@ -71,11 +72,14 @@ var config = {
       ]
     }
   }
+// collision hotspot layer/style
+
+//bike crash layer/style
 ],
 
     // The chapters, in the order a reader scrolls through them
     chapters: [
-
+// Traffic flow map
         {
             alignment: "left",
             title: "Traffic Volume and Flows",
@@ -86,13 +90,16 @@ var config = {
             showMarker: false,
             legend: [
                 { color: "#777777", label: "No data" },
-                { color: "#E8D6BE", label: "Below 4,511" },
+                { color: "#CC9966", label: "Below 4,511" },
                 { color: "#ef6548", label: "4,511–11,420" },
                 { color: "#d7301f", label: "11,421–20,252" },
                 { color: "#b30000", label: "20,253–34,471" },
                 { color: "#67000d", label: "34,472+" }
             ],
         },
+// Collision hotspot map
+
+// Bike crash map
         
     ]
 };
