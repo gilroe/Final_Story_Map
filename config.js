@@ -33,44 +33,27 @@ var config = {
     // A chapter shows a layer when the layer's id is in the chapter's show list.
     layers: [
         // Traffic flow layer/style
-        {   //from style.json. Adds the street lines and siplays them on the map
-        id: 'streets_flow_map',
-        type: 'line',
-        data: 'https://raw.githubusercontent.com/gilroe/myfinalmap/main/streets_w_volume.geojson',
-        filter: ['any',
-          [
-            '>=',
-         ['to-number', ['get', 'avg_daily_vol']],
-            4511
-          ],
-      ['==', ['get', 'avg_daily_vol'], null]
-    ],
-  paint: {
-  'line-color': [                        // sets line color gradient... based on the average daily volume data in GeoJSON
-  'case',
-  ['==', ['get', 'avg_daily_vol'], null],
-  '#777777',
-  ['step',
-    ['to-number', ['get', 'avg_daily_vol']],
-    "rgba(232, 214, 190, 0.8)",     // set opacity for smallest yet most abundant line (helps with visual hierarchy)
+           //from style.json. Adds the street lines and siplays them on the map
+{id: 'streets_flow_map',
+type: 'line',
+data: 'https://raw.githubusercontent.com/gilroe/myfinalmap/main/streets_w_volume.geojson',
+filter: ['any',['>=',['to-number', ['get', 'avg_daily_vol']],4511],['==', ['get', 'avg_daily_vol'], null]],
+paint: {'line-color': [ 'case',   // sets line color gradient... based on the average daily volume data in GeoJSON
+  ['==', ['get', 'avg_daily_vol'], null],'#777777',
+  ['step',['to-number', ['get', 'avg_daily_vol']],
+    "rgba(232, 214, 190, 0.5)",     // set opacity for smallest yet most abundant line (helps with visual hierarchy)
     4511, '#ef6548',
     11421, '#d7301f',
     20253, '#b30000',
-    34472, '#67000d'
-  ]
+    34472, '#67000d']
 ],
-      'line-opacity': 0.8,
-      'line-width': [        //changes the line width depending on volume data
-        'interpolate',
-        ['linear'],
-        ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],  //coalesce treats null values as 0
-        0, 1,
-        4511, 2,
-        11421, 3,
-        20253, 4,
-        34472, 5,
-      ]
-    }
+'line-opacity': 0.8,     //changes the line width depending on volume data
+'line-width': [ 'interpolate',['linear'], ['coalesce', ['to-number', ['get', 'avg_daily_vol']], 0],  //coalesce treats null values as 0
+    0, 1,
+    4511, 2,
+    11421, 3,
+    20253, 4,
+    34472, 5,]}
   }
 // collision hotspot layer/style
 
