@@ -24,9 +24,9 @@ var config = {
     // Move through the chapters by itself (off here)
     auto: false,
 
-    title: "Places on and around the UBC Vancouver campus",
-    subtitle: "An example story. Replace it with your own.",
-    byline: "By Your Name",
+    title: "Visualizing Traffic in the Greater Toronto Area",
+    subtitle: "A story on the impacts of a car centric city",
+    byline: "By Ian Mintz, Isabela Hrehorsky, Gil Rowe, Terri MacKean",
     footer: "Data: <a href='https://github.com/UBCGeodata/ubc-geospatial-opendata' target='_blank'>UBC Geodata</a>. Imagery: EOxCloudless <a href='https://cloudless.eox.at' target='_blank'>https://cloudless.eox.at</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024). Elevation (chapter four): Terrain Tiles, accessed on 29 October 2026 from <a href='https://registry.opendata.aws/terrain-tiles' target='_blank'>https://registry.opendata.aws/terrain-tiles</a>. Videos: Musqueam Indian Band (chapter five) and Metro Vancouver (chapter six), on Vimeo. Basemap: <a href='https://openfreemap.org/' target='_blank'>OpenFreeMap</a>, <a href='https://openmaptiles.org/' target='_blank'>OpenMapTiles</a>, © <a href='https://www.openstreetmap.org/copyright' target='_blank'>OpenStreetMap contributors</a>. Created using the <a href='https://github.com/opengeos/maplibre-gl-storymaps' target='_blank'>MapLibre Storytelling</a> template, inspired by <a href='https://github.com/mapbox/storytelling' target='_blank'>Mapbox Storytelling</a>.",
 
     // The layers your story can show. Each layer starts invisible.
