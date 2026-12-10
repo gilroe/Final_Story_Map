@@ -52,7 +52,7 @@ var config = {
   '#777777',
   ['step',
     ['to-number', ['get', 'avg_daily_vol']],
-    '#CC9966',
+    "rgba(232, 214, 190, 0.8)",     // set opacity for smallest yet most abundant line (helps with visual hierarchy)
     4511, '#ef6548',
     11421, '#d7301f',
     20253, '#b30000',
@@ -90,7 +90,7 @@ var config = {
             showMarker: false,
             legend: [
                 { color: "#777777", label: "No data" },
-                { color: "#CC9966", label: "Below 4,511" },
+                { color: "#E8D6BE", label: "Below 4,511" },
                 { color: "#ef6548", label: "4,511–11,420" },
                 { color: "#d7301f", label: "11,421–20,252" },
                 { color: "#b30000", label: "20,253–34,471" },
