@@ -41,7 +41,7 @@ filter: ['any',['>=',['to-number', ['get', 'avg_daily_vol']],4511],['==', ['get'
 paint: {'line-color': [ 'case',   // sets line color gradient... based on the average daily volume data in GeoJSON
   ['==', ['get', 'avg_daily_vol'], null],'#777777',
   ['step',['to-number', ['get', 'avg_daily_vol']],
-    "rgba(232, 214, 190, 0.6)",     // set opacity for smallest yet most abundant line (helps with visual hierarchy)
+    "rgba(232, 214, 190, 0.7)",     // set opacity for smallest yet most abundant line (helps with visual hierarchy)
     4511, '#ef6548',
     11421, '#d7301f',
     20253, '#b30000',
@@ -86,7 +86,7 @@ paint: {'line-color': [ 'case',   // sets line color gradient... based on the av
             alignment: "left",
             title: "A Look at Downtown",
             description: "...",
-            location: { center: [-79.3832, 43.6532], zoom: 14.5, pitch: 0, bearing: 0 },
+            location: { center: [-79.3832, 43.6532], zoom: 13, pitch: 0, bearing: 0 },
             style: "https://tiles.openfreemap.org/styles/fiord",
             show: { streets_flow_map: 1 },
             exploreAllowed: true,
