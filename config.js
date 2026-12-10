@@ -41,7 +41,7 @@ filter: ['any',['>=',['to-number', ['get', 'avg_daily_vol']],4511],['==', ['get'
 paint: {'line-color': [ 'case',   // sets line color gradient... based on the average daily volume data in GeoJSON
   ['==', ['get', 'avg_daily_vol'], null],'#777777',
   ['step',['to-number', ['get', 'avg_daily_vol']],
-    "rgba(232, 214, 190, 0.5)",     // set opacity for smallest yet most abundant line (helps with visual hierarchy)
+    "rgba(232, 214, 190, 0.6)",     // set opacity for smallest yet most abundant line (helps with visual hierarchy)
     4511, '#ef6548',
     11421, '#d7301f',
     20253, '#b30000',
